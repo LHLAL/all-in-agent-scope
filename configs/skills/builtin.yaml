@@ -1,0 +1,23 @@
+# Builtin Skills Configuration
+# ============================
+
+builtin_skills:
+  - name: "execute_python_code"
+    description: "Execute Python code in a sandboxed environment"
+    enabled: true
+
+  - name: "execute_shell_command"
+    description: "Execute shell commands"
+    enabled: true
+
+  - name: "view_text_file"
+    description: "Read text files"
+    enabled: true
+
+  - name: "write_text_file"
+    description: "Write text files"
+    enabled: true
+
+  - name: "search_web"
+    description: "Search the web for information"
+    enabled: false

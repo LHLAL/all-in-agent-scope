@@ -1,0 +1,21 @@
+# Langflow Workflows Configuration
+# ===============================
+
+workflows:
+  # Example: Research workflow
+  research:
+    file: "flows/research.py"
+    description: "Deep research workflow with multi-step reasoning"
+    hot_reload: true
+
+  # Example: Analysis workflow
+  analysis:
+    file: "flows/analysis.py"
+    description: "Data analysis workflow"
+    hot_reload: true
+
+  # Example: Chat workflow
+  chat:
+    file: "flows/chat.py"
+    description: "General purpose chat workflow"
+    hot_reload: true

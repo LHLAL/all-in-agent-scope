@@ -1,0 +1,25 @@
+# Model Configurations
+# ====================
+
+models:
+  dashscope:
+    type: "dashscope"
+    model_name: "qwen-max"
+    stream: true
+    enable_thinking: false
+
+  dashscope_plus:
+    type: "dashscope"
+    model_name: "qwen-plus"
+    stream: true
+    enable_thinking: false
+
+  openai_gpt4o:
+    type: "openai"
+    model_name: "gpt-4o"
+    stream: true
+
+  openai_gpt35:
+    type: "openai"
+    model_name: "gpt-3.5-turbo"
+    stream: true

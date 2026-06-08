@@ -1,0 +1,116 @@
+# Intelligent Agent Configurations
+# ================================
+
+agents:
+  # Example 1: Basic ReAct Agent
+  basic:
+    name: "BasicBot"
+    type: "react"
+    model:
+      type: "dashscope"
+      model_name: "qwen-max"
+    formatter: "DashScopeChatFormatter"
+    sys_prompt: "You are a helpful assistant named BasicBot."
+    max_iters: 10
+    skills:
+      - builtin: "execute_python_code"
+      - builtin: "view_text_file"
+
+  # Example 2: Agent with MCP tools
+  researcher:
+    name: "ResearchBot"
+    type: "react"
+    model:
+      type: "dashscope"
+      model_name: "qwen-max"
+    formatter: "DashScopeChatFormatter"
+    sys_prompt: |
+      You are a research assistant that helps users find and analyze information.
+      Use the tavily search tool to find relevant information.
+    max_iters: 15
+    skills:
+      - builtin: "execute_python_code"
+      - mcp: "tavily"
+
+  # Example 3: OpenAI based agent
+  analyst:
+    name: "AnalystBot"
+    type: "react"
+    model:
+      type: "openai"
+      model_name: "gpt-4o"
+    formatter: "OpenAIChatFormatter"
+    sys_prompt: |
+      You are a data analyst assistant.
+      Help users analyze data, create charts, and generate reports.
+    max_iters: 10
+    skills:
+      - builtin: "execute_python_code"
+
+  # Example 4: Langflow workflow (low-code)
+  research_workflow:
+    name: "ResearchWorkflow"
+    type: "langflow"
+    flow_name: "research"
+    # No model needed for langflow - uses its own
+
+  # Example 5: Multi-tool agent
+  developer:
+    name: "DevBot"
+    type: "react"
+    model:
+      type: "dashscope"
+      model_name: "qwen-max"
+    formatter: "DashScopeChatFormatter"
+    sys_prompt: |
+      You are a software developer assistant.
+      Help users write, debug, and maintain code.
+    max_iters: 20
+    skills:
+      - builtin: "execute_python_code"
+      - builtin: "execute_shell_command"
+      - builtin: "view_text_file"
+      - builtin: "write_text_file"
+
+  # Example 7: MiniMax-M2.7 based agent
+  minimax_agent:
+    name: "MiniMaxBot"
+    type: "react"
+    model:
+      type: "minimax"
+      model_name: "MiniMax-M2.7"
+      api_key_env: "MINIMAX_API_KEY"
+    formatter: "OpenAIChatFormatter"
+    sys_prompt: |
+      You are a helpful assistant powered by MiniMax-M2.7.
+      Provide accurate and helpful responses to user questions.
+    max_iters: 10
+    skills:
+      - builtin: "execute_python_code"
+
+  # Example 8: Deep Research with SkillHub browser
+  deep_researcher:
+    name: "DeepResearchBot"
+    type: "deep_research"
+    model:
+      type: "minimax"
+      model_name: "MiniMax-M2.7"
+      api_key_env: "MINIMAX_API_KEY"
+    sys_prompt: |
+      You are a deep research assistant. You have access to a `deep_research` tool
+      that performs web searches and returns real-time information.
+
+      When a user asks a question:
+      1. Use the `deep_research` tool to search for the answer
+      2. Based on the search results, synthesize a clear, concise answer in Chinese
+
+      Be direct and helpful. If the search returns enough information, give a final
+      answer immediately without calling the tool again.
+    max_iters: 10
+    max_depth: 2
+    remote_skills:
+      browser:
+        keyword: "agent-browser"
+        skillhub_url: "https://skillhub.cloud.tencent.com"
+        install_mode: "sync"
+        enabled: true

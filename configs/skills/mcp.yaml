@@ -1,0 +1,55 @@
+# MCP (Model Context Protocol) Servers Configuration
+# ==================================================
+# Configure remote MCP servers for tools
+
+mcp_servers:
+  # Tavily Search - Web search tool (已迁移到外部技能)
+  # 现在通过 RemoteSkillLoader 从 SkillHub 加载
+  # tavily:
+  #   type: "stdio"
+  #   command: "npx"
+  #   args: ["-y", "tavily-mcp@latest"]
+  #   env:
+  #     TAVILY_API_KEY: "${TAVILY_API_KEY}"
+  #   enabled: true
+
+  # Playwright - Browser automation
+  playwright:
+    type: "stdio"
+    command: "npx"
+    args: ["@playwright/mcp@latest"]
+    env: {}
+    enabled: false
+
+  # File System MCP
+  filesystem:
+    type: "stdio"
+    command: "npx"
+    args: ["-y", "@modelcontextprotocol/server-filesystem@latest", "/tmp"]
+    env: {}
+    enabled: false
+
+  # GitHub MCP
+  github:
+    type: "http"
+    transport: "sse"
+    url: "https://api.github.com/mcp"
+    env:
+      GITHUB_TOKEN: "${GITHUB_TOKEN}"
+    enabled: false
+
+
+# Remote Skills Configuration (SkillHub)
+# =======================================
+remote_skills:
+  # 搜索相关技能
+  search:
+    skillhub_url: "https://skillhub.cloud.tencent.com"
+    keyword: "agent-browser"
+    enabled: true
+
+  # 浏览器自动化技能
+  browser:
+    skillhub_url: "https://skillhub.cloud.tencent.com"
+    keyword: "browser"
+    enabled: true

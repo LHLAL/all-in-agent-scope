@@ -1,0 +1,23 @@
+# MCP Server Configurations for All-in-AgentScope
+# =============================================
+# These configs can be copied to configs/skills/mcp.yaml
+
+mcp_servers:
+  # Tavily Search MCP
+  tavily:
+    type: "stdio"
+    command: "npx"
+    args: ["-y", "tavily-mcp@latest"]
+    env:
+      TAVILY_API_KEY: "${TAVILY_API_KEY}"
+    enabled: true
+    description: "Web search using Tavily API"
+
+  # Playwright Browser MCP
+  playwright:
+    type: "stdio"
+    command: "npx"
+    args: ["@playwright/mcp@latest"]
+    env: {}
+    enabled: false
+    description: "Browser automation with Playwright"
